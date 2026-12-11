@@ -1,13 +1,6 @@
 <div align="center">
 
-```text
- █████╗ ██╗  ██╗██╗ ██████╗ ███╗   ███╗
-██╔══██╗╚██╗██╔╝██║██╔═══██╗████╗ ████║
-███████║ ╚███╔╝ ██║██║   ██║██╔████╔██║
-██╔══██║ ██╔██╗ ██║██║   ██║██║╚██╔╝██║
-██║  ██║██╔╝ ██╗██║╚██████╔╝██║ ╚═╝ ██║
-╚═╝  ╚═╝╚═╝  ╚═╝╚═╝ ╚═════╝ ╚═╝     ╚═╝
-```
+<img src="docs/screenshots/banner.jpg" alt="Axiom — Interactive STEM & 3D Socratic Labs" width="100%" />
 
 ### Interactive Visual STEM Learning Platform, 3D WebGL Mascot & Hardened Cloud Persistence
 
@@ -19,6 +12,16 @@
 *Master mathematics, logic circuits, computer science, probability, Python, physics, and graph theory through interactive manipulation labs, daily sprints, and a Socratic 3D voice tutor.*
 
 </div>
+
+---
+
+## Interface & Interactive Labs Preview
+
+| Focus Home & 3D Mascot Tutor | Topics Catalog & Path Directory |
+| :---: | :---: |
+| <img src="docs/screenshots/01-home-dashboard.png" alt="Focus Home Dashboard with 3D Axiom Mascot" width="100%" /> | <img src="docs/screenshots/02-courses-directory.png" alt="Topics Directory and Interactive Course Filters" width="100%" /> |
+| **Equilibrium Balance Interactive Lab** | **Progress Analytics & Weekly Summary** |
+| <img src="docs/screenshots/03-interactive-lab.png" alt="Interactive Fulcrum Balance Equation Lab" width="100%" /> | <img src="docs/screenshots/04-progress-dashboard.png" alt="Weekly Summary Banner and Progress Charts" width="100%" /> |
 
 ---
 
@@ -59,7 +62,7 @@ src/
 │   ├── preferencesStore.ts               # Theme, reduced-motion, SFX & tutor preferences store
 │   └── soundEngine.ts                    # Zero-dependency procedural Web Audio marimba chimes
 ├── firestore.rules & security_spec.md    # Strict tenant isolation & schema boundary rules
-└── server.ts                             # Express server + Gemini 4 Hydrogen / TTS endpoints
+└── server.ts                             # Express server + Gemini AI Tutor & TTS endpoints
 ```
 
 ---
