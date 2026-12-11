@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, daily XP goal, streak counters, and active learning preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "dailyGoalXp": {
+          "type": "integer",
+          "description": "Target XP per day (50, 100, 150, or 200)."
+        },
+        "focusTrack": {
+          "type": "string",
+          "enum": ["Math", "Computer Science", "Logic", "Data & Science"]
+        },
+        "activeCourseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "totalXp": {
+          "type": "integer"
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "longestStreak": {
+          "type": "integer"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "dailyGoalXp",
+        "focusTrack",
+        "activeCourseId",
+        "totalXp",
+        "currentStreak",
+        "longestStreak",
+        "lastActiveDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Per-lesson completion state, accuracy score, and earned XP for a learner.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "bestAccuracy": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "attempts": {
+          "type": "integer"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "lessonId",
+        "completed",
+        "bestAccuracy",
+        "xpEarned",
+        "attempts",
+        "completedAt",
+        "updatedAt"
+      ]
+    },
+    "DailyCompletion": {
+      "title": "DailyCompletion",
+      "description": "Completion record for an interactive daily challenge.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "challengeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "solved": {
+          "type": "boolean"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "attempts": {
+          "type": "integer"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "challengeId",
+        "solved",
+        "xpEarned",
+        "attempts",
+        "completedAt"
+      ]
+    },
+    "ActivityEntry": {
+      "title": "ActivityEntry",
+      "description": "Chronological learning session record for the progress dashboard and 14-day XP chart.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["lesson", "daily_challenge"]
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["Math", "Computer Science", "Logic", "Data & Science"]
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "integer"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "kind",
+        "itemId",
+        "title",
+        "subject",
+        "xpEarned",
+        "accuracy",
+        "dateKey",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-lesson completion and accuracy records scoped to the owner."
+    },
+    "/users/{userId}/dailyCompletions/{challengeId}": {
+      "schema": { "$ref": "#/entities/DailyCompletion" },
+      "description": "Solved daily challenge records scoped to the owner."
+    },
+    "/users/{userId}/activityLog/{entryId}": {
+      "schema": { "$ref": "#/entities/ActivityEntry" },
+      "description": "Append-only learning activity history for XP trends and recent activity."
+    }
+  }
+}

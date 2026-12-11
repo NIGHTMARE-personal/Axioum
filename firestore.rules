@@ -1,0 +1,305 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidShortId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateKey(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidSubject(val) {
+      return val is string && val in ['Math', 'Computer Science', 'Logic', 'Data & Science'];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // Validation Blueprints (Anti-Update-Gap)
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'dailyGoalXp',
+        'focusTrack',
+        'activeCourseId',
+        'totalXp',
+        'currentStreak',
+        'longestStreak',
+        'lastActiveDate',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'dailyGoalXp',
+        'focusTrack',
+        'activeCourseId',
+        'totalXp',
+        'currentStreak',
+        'longestStreak',
+        'lastActiveDate',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.uid == request.auth.uid &&
+      data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+      data.dailyGoalXp is int && data.dailyGoalXp in [50, 100, 150, 200] &&
+      isValidSubject(data.focusTrack) &&
+      isValidShortId(data.activeCourseId) &&
+      data.totalXp is int && data.totalXp >= 0 && data.totalXp <= 10000000 &&
+      data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000 &&
+      data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+      isValidDateKey(data.lastActiveDate) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidLessonProgress(data) {
+      return data.keys().hasAll([
+        'userId',
+        'courseId',
+        'lessonId',
+        'completed',
+        'bestAccuracy',
+        'xpEarned',
+        'attempts',
+        'completedAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'userId',
+        'courseId',
+        'lessonId',
+        'completed',
+        'bestAccuracy',
+        'xpEarned',
+        'attempts',
+        'completedAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.userId) &&
+      data.userId == request.auth.uid &&
+      isValidShortId(data.courseId) &&
+      isValidShortId(data.lessonId) &&
+      data.completed is bool &&
+      data.bestAccuracy is int && data.bestAccuracy >= 0 && data.bestAccuracy <= 100 &&
+      data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 100000 &&
+      data.attempts is int && data.attempts >= 1 && data.attempts <= 10000 &&
+      data.completedAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidDailyCompletion(data) {
+      return data.keys().hasAll([
+        'userId',
+        'challengeId',
+        'solved',
+        'xpEarned',
+        'attempts',
+        'completedAt'
+      ]) && data.keys().hasOnly([
+        'userId',
+        'challengeId',
+        'solved',
+        'xpEarned',
+        'attempts',
+        'completedAt'
+      ]) &&
+      isValidId(data.userId) &&
+      data.userId == request.auth.uid &&
+      isValidShortId(data.challengeId) &&
+      data.solved == true &&
+      data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 500 &&
+      data.attempts is int && data.attempts >= 1 && data.attempts <= 1000 &&
+      data.completedAt is timestamp;
+    }
+
+    function isValidActivityEntry(data) {
+      return data.keys().hasAll([
+        'userId',
+        'kind',
+        'itemId',
+        'title',
+        'subject',
+        'xpEarned',
+        'accuracy',
+        'dateKey',
+        'createdAt'
+      ]) && data.keys().hasOnly([
+        'userId',
+        'kind',
+        'itemId',
+        'title',
+        'subject',
+        'xpEarned',
+        'accuracy',
+        'dateKey',
+        'createdAt'
+      ]) &&
+      isValidId(data.userId) &&
+      data.userId == request.auth.uid &&
+      data.kind is string && data.kind in ['lesson', 'daily_challenge'] &&
+      isValidShortId(data.itemId) &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+      isValidSubject(data.subject) &&
+      data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 1000 &&
+      data.accuracy is int && data.accuracy >= 0 && data.accuracy <= 100 &&
+      isValidDateKey(data.dateKey) &&
+      data.createdAt is timestamp;
+    }
+
+    // 1. User Profile Collection (Strictly Owner-Only)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action 1: Update Profile Preferences
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'dailyGoalXp',
+            'focusTrack',
+            'activeCourseId',
+            'updatedAt'
+          ]) ||
+          // Action 2: Record Lesson / Daily Progress Metrics
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'activeCourseId',
+              'totalXp',
+              'currentStreak',
+              'longestStreak',
+              'lastActiveDate',
+              'updatedAt'
+            ]) &&
+            incoming().totalXp >= existing().totalXp &&
+            incoming().longestStreak >= existing().longestStreak
+          )
+        );
+
+      allow delete: if false;
+
+      // 2. Lesson Progress Subcollection
+      match /lessonProgress/{lessonId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidShortId(lessonId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidShortId(lessonId) &&
+          isValidLessonProgress(incoming()) &&
+          incoming().userId == userId &&
+          incoming().lessonId == lessonId &&
+          incoming().completedAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidShortId(lessonId) &&
+          isValidLessonProgress(incoming()) &&
+          incoming().userId == existing().userId &&
+          incoming().courseId == existing().courseId &&
+          incoming().lessonId == existing().lessonId &&
+          incoming().completedAt == existing().completedAt &&
+          incoming().updatedAt == request.time &&
+          incoming().attempts >= existing().attempts &&
+          incoming().xpEarned >= existing().xpEarned &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'bestAccuracy',
+            'xpEarned',
+            'attempts',
+            'updatedAt'
+          ]) &&
+          parentUserExists(userId);
+
+        allow delete: if false;
+      }
+
+      // 3. Daily Challenge Completions Subcollection (Terminal Locked Once Solved)
+      match /dailyCompletions/{challengeId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidShortId(challengeId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidShortId(challengeId) &&
+          isValidDailyCompletion(incoming()) &&
+          incoming().userId == userId &&
+          incoming().challengeId == challengeId &&
+          incoming().completedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update, delete: if false;
+      }
+
+      // 4. Learning Activity Log Subcollection (Append-Only Audit Trail)
+      match /activityLog/{entryId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(entryId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(entryId) &&
+          isValidActivityEntry(incoming()) &&
+          incoming().userId == userId &&
+          incoming().createdAt == request.time &&
+          parentUserExists(userId);
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}
