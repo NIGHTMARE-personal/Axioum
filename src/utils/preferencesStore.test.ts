@@ -5,7 +5,7 @@ import {
   buildLeagueStandings,
   parseAppRoute,
   serializeAppRoute,
-} from '../types/brilliantContract';
+} from '../types/platformContract';
 import {
   DEFAULT_PREFERENCES,
   buildStreakActivity,
@@ -14,7 +14,7 @@ import {
 import { COURSES } from '../data/curriculum';
 import { createStarterLearnerState, formatDateKey } from './progressEngine';
 
-test('parseAppRoute and serializeAppRoute round-trip Brilliant learner URLs', () => {
+test('parseAppRoute and serializeAppRoute round-trip Axiom learner URLs', () => {
   assert.deepEqual(parseAppRoute('/'), { kind: 'home' });
   assert.deepEqual(parseAppRoute('/home'), { kind: 'home' });
   assert.deepEqual(parseAppRoute('/courses'), { kind: 'courses' });

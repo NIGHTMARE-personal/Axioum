@@ -12,7 +12,7 @@ import { useLearner } from '../context/LearnerContext';
 import {
   buildLeagueStandings,
   type LeagueTierName,
-} from '../types/brilliantContract';
+} from '../types/platformContract';
 import { buildStreakActivity } from '../utils/preferencesStore';
 import { soundEngine } from '../utils/soundEngine';
 

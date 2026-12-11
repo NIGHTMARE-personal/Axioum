@@ -4,7 +4,7 @@ import type {
   StreakCalendarDay,
   ThemeMode,
   TutorVoiceName,
-} from '../types/brilliantContract';
+} from '../types/platformContract';
 import type { LearnerState } from '../types/learning';
 import { formatDateKey } from './progressEngine';
 import { soundEngine } from './soundEngine';
@@ -51,8 +51,7 @@ export function sanitizePreferences(
 }
 
 /**
- * Pure builder matching Brilliant's GetHomePage -> session.activeUser.activity.streak
- * Builds a 7-day rolling streak calendar strip from the learner's activityLog.
+ * Pure builder computing a 7-day rolling streak calendar strip from the learner's activityLog.
  */
 export function buildStreakActivity(
   state: LearnerState,

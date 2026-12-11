@@ -1,6 +1,6 @@
 /**
- * Tactile Web Audio sound effects synthesizer inspired by Brilliant's crisp,
- * warm wooden/marimba-like interactive audio feedback. Zero external MP3s.
+ * Tactile Web Audio sound effects synthesizer delivering crisp
+ * wooden/marimba-like interactive audio feedback. Zero external MP3s.
  */
 
 const SOUND_PREF_KEY = 'axiom_sfx_enabled_v1';

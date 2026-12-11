@@ -223,7 +223,7 @@ export function LessonTutorSidebar({
             <Mascot3D size={42} mood="idle" interactive={false} />
           </span>
           <span className="text-xs font-bold text-[#F5F5F5] group-hover:text-white whitespace-nowrap">
-            Ask Koji
+            Ask Axiom
           </span>
         </button>
       </div>
@@ -243,7 +243,7 @@ export function LessonTutorSidebar({
         aria-hidden="true"
       />
 
-      {/* Brilliant In-Lesson Voice Tutor Sidebar (Right dock on desktop, bottom sheet on mobile) */}
+      {/* In-Lesson Voice Tutor Sidebar (Right dock on desktop, bottom sheet on mobile) */}
       <aside
         aria-label="Lesson AI Voice Tutor"
         className="fixed bottom-0 right-0 left-0 lg:left-auto lg:top-16 lg:w-[376px] h-[72vh] lg:h-[calc(100vh-64px)] bg-[#141414] border-t lg:border-t-0 lg:border-l border-[#2B2B2B] rounded-t-3xl lg:rounded-none flex flex-col shadow-[0_-16px_50px_rgba(0,0,0,0.6)] lg:shadow-[-14px_0_40px_rgba(0,0,0,0.45)]"
@@ -260,7 +260,7 @@ export function LessonTutorSidebar({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-bold text-white truncate">
-                  Koji Tutor
+                  Axiom Tutor
                 </h2>
                 {isSpeaking && (
                   <span className="text-[10px] font-semibold text-[#6EE7B7]">
@@ -322,7 +322,7 @@ export function LessonTutorSidebar({
 
         {/* Scrollable Socratic Conversation Thread */}
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5">
-          {/* Opening Quip Bubble in Brilliant's exact #172326e0 surface */}
+          {/* Opening Quip Bubble */}
           <div className="b-quip px-4 py-3 text-xs sm:text-sm text-[#E2E8F0] leading-relaxed">
             <p>
               Stuck on <span className="font-semibold text-white">{lessonContext.stepTitle}</span>? Ask me anything and I’ll guide you step by step with voice — without spoiling the answer.
@@ -408,7 +408,7 @@ export function LessonTutorSidebar({
 
           {isThinking && (
             <div className="b-quip inline-block px-3.5 py-2.5 text-xs text-[#99F6E4]">
-              Koji is thinking...
+              Axiom is thinking...
             </div>
           )}
 
@@ -448,7 +448,7 @@ export function LessonTutorSidebar({
         >
           <div className="flex items-center gap-2 rounded-full bg-[#1E1E1E] border border-[#363636] focus-within:border-[#5EEAD4]/60 pl-4 pr-2 py-1.5 transition-colors">
             <label htmlFor="lesson-tutor-input" className="sr-only">
-              Ask Koji Tutor about this step
+              Ask Axiom Tutor about this step
             </label>
             <input
               ref={inputRef}

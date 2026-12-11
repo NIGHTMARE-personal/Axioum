@@ -25,21 +25,21 @@ const PEN_OPTIONS: Array<{
   {
     id: 'ink',
     label: 'Chalk / Ink pen',
-    cssVar: '--panda-colors-special-scratchpad-ink',
+    cssVar: '--axiom-scratchpad-ink',
     fallback: '#f5f5f5',
     swatch: '#f5f5f5',
   },
   {
     id: 'blue',
     label: 'Electric Blue pen',
-    cssVar: '--panda-colors-special-scratchpad-blue',
+    cssVar: '--axiom-scratchpad-blue',
     fallback: '#3b66ff',
     swatch: '#3b66ff',
   },
   {
     id: 'papaya',
     label: 'Papaya Orange pen',
-    cssVar: '--panda-colors-special-scratchpad-papaya',
+    cssVar: '--axiom-scratchpad-papaya',
     fallback: '#f97316',
     swatch: '#f97316',
   },
@@ -55,7 +55,7 @@ function resolvePenColor(pen: (typeof PEN_OPTIONS)[number]): string {
 }
 
 /**
- * Brilliant-style in-lesson Scratchpad overlay (CommittedInk + floating pill toolbar).
+ * In-lesson Scratchpad overlay with CommittedInk canvas & floating pill toolbar.
  * Lets learners sketch equations, truth tables, or diagrams directly over any lesson step.
  */
 export function LessonScratchpad({ isOpen, onClose }: LessonScratchpadProps) {
@@ -203,10 +203,10 @@ export function LessonScratchpad({ isOpen, onClose }: LessonScratchpadProps) {
         className="w-full h-full touch-none cursor-crosshair bg-black/15"
       />
 
-      {/* Brilliant Floating Scratchpad Pill Toolbar */}
+      {/* Floating Scratchpad Pill Toolbar */}
       <div
         className="fixed top-20 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-2 rounded-full border border-[#383838] shadow-[0_14px_40px_rgba(0,0,0,0.45)]"
-        style={{ backgroundColor: 'var(--panda-colors-special-scratchpad-pill)' }}
+        style={{ backgroundColor: 'var(--axiom-scratchpad-pill)' }}
       >
         <span className="text-[11px] font-bold text-[#A1A1AA] pl-1.5 pr-1 hidden sm:inline">
           Scratchpad
@@ -235,7 +235,7 @@ export function LessonScratchpad({ isOpen, onClose }: LessonScratchpadProps) {
                   style={{
                     backgroundColor:
                       pen.id === 'ink'
-                        ? 'var(--panda-colors-special-scratchpad-ink)'
+                        ? 'var(--axiom-scratchpad-ink)'
                         : pen.swatch,
                   }}
                 />

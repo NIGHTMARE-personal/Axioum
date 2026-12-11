@@ -15,7 +15,7 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
   httpOptions: {
     headers: {
-      'User-Agent': 'aistudio-build',
+      'User-Agent': 'axiom-runtime/1.0',
     },
   },
 });
@@ -26,7 +26,7 @@ const ttsAi = new GoogleGenAI({
   apiVersion: 'v1beta',
   httpOptions: {
     headers: {
-      'User-Agent': 'aistudio-build',
+      'User-Agent': 'axiom-runtime/1.0',
     },
   },
 });
@@ -80,13 +80,13 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  // Conversational Brilliant-style AI STEM Tutor endpoint
+  // Conversational Socratic AI STEM Tutor endpoint
   app.post('/api/tutor/chat', async (req, res) => {
     try {
       if (!process.env.GEMINI_API_KEY) {
         return res.status(503).json({
           error:
-            'Gemini API key is not configured on the server. Please add GEMINI_API_KEY in Settings > Secrets.',
+            'Gemini API key is not configured on the server. Add GEMINI_API_KEY to .env or runtime environment configuration.',
         });
       }
 
@@ -148,7 +148,7 @@ async function startServer() {
 COACHING RULE: The learner is actively solving this interactive puzzle right now. Be Socratic! Give warm intuition, analogies, or a small guiding question that helps them discover the solution themselves without directly handing over the final answer unless they explicitly ask to see the answer.`
           : '';
 
-      const systemInstruction = `You are Axiom, a warm, brilliant, encouraging interactive STEM tutor inspired by Brilliant.org's personal tutor.
+      const systemInstruction = `You are Axiom, a warm, articulate interactive Socratic STEM tutor.
 Your answers are spoken aloud with natural text-to-speech, so write in crisp, natural spoken English (1 to 3 short sentences, zero markdown formatting, zero asterisks, zero bullet lists in the reply).
 Guide learners with clear intuition, ask a sharp follow-up question when helping them choose a focus, or directly explain any math, logic, CS, probability, or physics concept with vivid concrete examples.
 Always provide 2 to 4 concise clickable followUpChips (2-6 words each) that advance the conversation naturally.
@@ -242,7 +242,7 @@ ${catalogContext}${lessonGuidanceBlock}`;
       if (!process.env.GEMINI_API_KEY) {
         return res.status(503).json({
           error:
-            'Gemini API key is not configured on the server. Please add GEMINI_API_KEY in Settings > Secrets.',
+            'Gemini API key is not configured on the server. Add GEMINI_API_KEY to .env or runtime environment configuration.',
         });
       }
 

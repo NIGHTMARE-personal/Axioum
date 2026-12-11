@@ -15,7 +15,7 @@ import type { CourseDefinition } from '../types/learning';
 import {
   buildCourseGameboard,
   type GameboardNodeV2,
-} from '../types/brilliantContract';
+} from '../types/platformContract';
 import { DAILY_CHALLENGES } from '../data/curriculum';
 import { useLearner } from '../context/LearnerContext';
 import { LessonTileIllustration, TopicCategoryEmblem } from './TopicIcons';
@@ -160,7 +160,7 @@ export function CourseGameboardView({
         </div>
       </section>
 
-      {/* Brilliant Vertical Stepping-Stone Gameboard (gameboardV2) */}
+      {/* Vertical Stepping-Stone Gameboard (gameboardV2) */}
       <section
         aria-label={primaryLevel.title}
         className="b-track-tray px-5 sm:px-8 py-8 sm:py-10"

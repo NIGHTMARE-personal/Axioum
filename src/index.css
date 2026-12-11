@@ -7,7 +7,7 @@
 }
 
 /* ============================================================================
-   Brilliant Panda CSS Design Tokens ([data-theme="dark"] & [data-theme="light"])
+   Axiom Design Tokens ([data-theme="dark"] & [data-theme="light"])
    ============================================================================ */
 :root,
 html[data-theme="dark"] {
@@ -24,14 +24,14 @@ html[data-theme="dark"] {
   --br-text-secondary: #a1a1aa;
   --br-selection: #8873ff4d;
 
-  /* Panda CSS semantic scratchpad & Koji/AI gradient tokens */
-  --panda-colors-special-scratchpad-ink: #f5f5f5;
-  --panda-colors-special-scratchpad-blue: #3b66ff;
-  --panda-colors-special-scratchpad-papaya: #f97316;
-  --panda-colors-special-scratchpad-pill: #1c1c1ef2;
-  --panda-gradients-koji-send-button: linear-gradient(135deg, #38a3a5 0%, #22c55e 100%);
+  /* Semantic scratchpad & AI tutor gradient tokens */
+  --axiom-scratchpad-ink: #f5f5f5;
+  --axiom-scratchpad-blue: #3b66ff;
+  --axiom-scratchpad-papaya: #f97316;
+  --axiom-scratchpad-pill: #1c1c1ef2;
+  --axiom-tutor-send-gradient: linear-gradient(135deg, #38a3a5 0%, #22c55e 100%);
 
-  /* Layering tokens (aligned with Panda CSS z-index scale) */
+  /* Layering z-index scale */
   --br-z-lesson-pane: 30;
   --br-z-glossary-card: 40;
   --br-z-scratchpad: 42;
@@ -54,11 +54,11 @@ html[data-theme="light"] {
   --br-text-secondary: #52525b;
   --br-selection: #8873ff38;
 
-  --panda-colors-special-scratchpad-ink: #18181b;
-  --panda-colors-special-scratchpad-blue: #2563eb;
-  --panda-colors-special-scratchpad-papaya: #ea580c;
-  --panda-colors-special-scratchpad-pill: #fffffff2;
-  --panda-gradients-koji-send-button: linear-gradient(135deg, #0d9488 0%, #16a34a 100%);
+  --axiom-scratchpad-ink: #18181b;
+  --axiom-scratchpad-blue: #2563eb;
+  --axiom-scratchpad-papaya: #ea580c;
+  --axiom-scratchpad-pill: #fffffff2;
+  --axiom-tutor-send-gradient: linear-gradient(135deg, #0d9488 0%, #16a34a 100%);
 
   --br-z-lesson-pane: 30;
   --br-z-glossary-card: 40;
@@ -115,7 +115,7 @@ html[data-theme="light"] {
 }
 
 /* ============================================================================
-   Brilliant Obsidian / Light Dual Surface System
+   Axiom Obsidian / Light Dual Surface System
    ============================================================================ */
 .b-card {
   background-color: var(--br-dark-gray);
@@ -141,7 +141,7 @@ html[data-theme="light"] .b-card-interactive:hover {
   background-color: #fafaf7;
 }
 
-/* Authentic Brilliant AI Tutor Quip Bubble Surface (#172326e0 in dark) */
+/* AI Tutor Quip Bubble Surface (#172326e0 in dark) */
 .b-quip {
   background-color: var(--br-bg-quip);
   border: 1px solid var(--br-border-quip);
@@ -283,7 +283,7 @@ html[data-theme="light"] .b-btn-outline:hover:not(:disabled) {
   border-color: #b4b4a8;
 }
 
-/* Signature Brilliant Header Accent Ring Pill */
+/* Signature Header Accent Ring Pill */
 .b-ring-pill {
   position: relative;
   border-radius: 9999px;
@@ -477,7 +477,7 @@ html[data-theme="light"] .b-keep-white {
   animation: signalFlow 0.85s linear infinite;
 }
 
-/* Respect both OS prefers-reduced-motion and Brilliant's [data-reduced-motion="true"] */
+/* Respect both OS prefers-reduced-motion and explicit [data-reduced-motion="true"] */
 @media (prefers-reduced-motion: reduce) {
   .signal-flow-active {
     animation: none;

@@ -1,8 +1,7 @@
-import type { LessonGlossaryTerm } from '../types/brilliantContract';
+import type { LessonGlossaryTerm } from '../types/platformContract';
 
 /**
- * Curated STEM glossary terms per course matching Brilliant's
- * GetLessonVersionAutosaveV2 -> lessonContent.glossary { term label definition }
+ * Curated STEM glossary terms per course for in-lesson quick reference.
  */
 export const COURSE_GLOSSARY: Record<string, LessonGlossaryTerm[]> = {
   'logic-circuits': [

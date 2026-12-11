@@ -13,7 +13,7 @@ import {
   type LearnerPreferences,
   type ThemeMode,
   type TutorVoiceName,
-} from '../types/brilliantContract';
+} from '../types/platformContract';
 import { preferencesStore } from '../utils/preferencesStore';
 import { useLearner } from '../context/LearnerContext';
 import { soundEngine } from '../utils/soundEngine';
@@ -48,8 +48,8 @@ const VOICE_PROFILES: Array<{
 const DAILY_XP_OPTIONS = [30, 50, 100, 150];
 
 /**
- * Mirrors Brilliant's /settings route (GetAllSettingsData, UpdateSoundEffects,
- * UpdateMotionPreference, UpdateTutorPreferences, and [data-theme] switch).
+ * Settings route handler managing audio preferences, reduced motion, tutor voice
+ * selection, and [data-theme] appearance switching.
  */
 export function SettingsView() {
   const { state, updateProfileSettings } = useLearner();
@@ -256,7 +256,7 @@ export function SettingsView() {
             <div>
               <div className="text-sm font-semibold text-white">Auto-read AI tutor replies</div>
               <div className="text-xs text-[#9A9A9A]">
-                Automatically speak Koji’s guidance aloud when chatting on Home or inside lessons.
+                Automatically speak Axiom’s guidance aloud when chatting on Home or inside lessons.
               </div>
             </div>
             <button

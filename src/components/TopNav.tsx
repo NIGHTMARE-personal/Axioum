@@ -25,7 +25,7 @@ import {
   buildStreakActivity,
   preferencesStore,
 } from '../utils/preferencesStore';
-import { buildLeagueStandings } from '../types/brilliantContract';
+import { buildLeagueStandings } from '../types/platformContract';
 
 interface TopNavProps {
   activeTab: NavTab | null;
@@ -139,7 +139,7 @@ export function TopNav({
   return (
     <header className="sticky top-0 z-30 bg-[#141414] border-b border-[#262626]">
       <div className="max-w-[1060px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        {/* Left: Bold Brilliant Wordmark + Inline Icon Nav Links */}
+        {/* Left: Axiom Wordmark + Inline Icon Nav Links */}
         <div className="flex items-center gap-7 sm:gap-9 min-w-0">
           <button
             type="button"
@@ -214,7 +214,7 @@ export function TopNav({
             </button>
           )}
 
-          {/* Brilliant LeaguesMenuButton (Shield Icon + Weekly Standings Popover) */}
+          {/* Leagues Menu Button (Shield Icon + Weekly Standings Popover) */}
           <div className="relative">
             <button
               type="button"
@@ -302,7 +302,7 @@ export function TopNav({
             </AnimatePresence>
           </div>
 
-          {/* Brilliant StreaksMenuButton + 7-Day Streak Calendar Popover */}
+          {/* Streaks Menu Button + 7-Day Streak Calendar Popover */}
           <div className="relative">
             <button
               type="button"
@@ -424,7 +424,7 @@ export function TopNav({
             </AnimatePresence>
           </div>
 
-          {/* Brilliant Hamburger Menu (≡) with Quick Links & Live Controls */}
+          {/* Hamburger Menu with Quick Links & Live Controls */}
           <div className="relative">
             <button
               type="button"

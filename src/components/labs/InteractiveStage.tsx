@@ -435,7 +435,7 @@ export function InteractiveStage({
         </div>
       )}
 
-      {/* Brilliant Dark Sticky Full-Width Feedback & Action Bar (or Inline Bar) */}
+      {/* Sticky Full-Width Feedback & Action Bar (or Inline Bar) */}
       {stickyBottomBar ? (
         <div
           className={`fixed bottom-0 left-0 right-0 z-30 border-t transition-all duration-200 ${

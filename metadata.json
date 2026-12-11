@@ -1,6 +1,0 @@
-{
-  "name": "Axiom",
-  "description": "Learn math, logic, computer science, and data through hands-on interactive lessons, daily challenges, and a personalized progress dashboard.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

@@ -6,12 +6,12 @@ interface EmblemProps {
 }
 
 /**
- * Brilliant.org 3D geometric category emblems matching the exact Topics screenshots.
+ * 3D geometric category emblems for the STEM topic tracks.
  */
 export function TopicCategoryEmblem({ courseId, className = 'w-11 h-11' }: EmblemProps) {
   switch (courseId) {
     case 'visual-algebra':
-      // Vibrant electric-blue 3D "%" emblem (Brilliant Math Foundations)
+      // Vibrant electric-blue 3D "%" emblem (Math Foundations)
       return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <defs>
@@ -30,7 +30,7 @@ export function TopicCategoryEmblem({ courseId, className = 'w-11 h-11' }: Emble
       );
 
     case 'probability-data':
-      // Warm amber/orange 3D layered mountain/bars emblem (Brilliant Data Analysis)
+      // Warm amber/orange 3D layered mountain/bars emblem (Data Analysis)
       return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <rect x="6" y="24" width="12" height="17" rx="3" fill="#C2410C" />
@@ -43,7 +43,7 @@ export function TopicCategoryEmblem({ courseId, className = 'w-11 h-11' }: Emble
       );
 
     case 'computer-science':
-      // Vibrant violet/purple stacked isometric layers (Brilliant Programming & CS)
+      // Vibrant violet/purple stacked isometric layers (Programming & CS)
       return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <polygon points="24,29 42,36 24,43 6,36" fill="#6D28D9" />
@@ -54,7 +54,7 @@ export function TopicCategoryEmblem({ courseId, className = 'w-11 h-11' }: Emble
       );
 
     case 'python-track':
-      // Purple curly-brace & cursor emblem (Brilliant Python)
+      // Purple curly-brace & cursor emblem (Python)
       return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <path
@@ -78,7 +78,7 @@ export function TopicCategoryEmblem({ courseId, className = 'w-11 h-11' }: Emble
       );
 
     case 'logic-circuits':
-      // Purple branching technology circuit trident (Brilliant Technology)
+      // Purple branching technology circuit trident (Technology)
       return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <path
@@ -104,7 +104,7 @@ export function TopicCategoryEmblem({ courseId, className = 'w-11 h-11' }: Emble
       );
 
     case 'physics-motion':
-      // Glowing golden 3D science spheres (Brilliant Science)
+      // Glowing golden 3D science spheres (Science)
       return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <circle cx="29" cy="29" r="10.5" fill="#854D0E" />
@@ -117,7 +117,7 @@ export function TopicCategoryEmblem({ courseId, className = 'w-11 h-11' }: Emble
 
     case 'graph-theory':
     default:
-      // Electric blue 3D impossible Penrose triangle (Brilliant Mind-Bending Math)
+      // Electric blue 3D impossible Penrose triangle (Mind-Bending Math)
       return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <polygon
@@ -146,7 +146,7 @@ interface LessonTileProps {
 }
 
 /**
- * Colorful miniature geometric illustrations inside Brilliant's dark square lesson tiles.
+ * Geometric tile illustrations for interactive lesson nodes.
  */
 export function LessonTileIllustration({
   lessonId,
@@ -154,7 +154,7 @@ export function LessonTileIllustration({
 }: LessonTileProps) {
   switch (lessonId) {
     case 'math-fractions':
-      // Partitioned easel grid (Brilliant Fractions tile)
+      // Partitioned easel grid (Fractions tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <path d="M22 46L18 56M42 46L46 56M32 10V15" stroke="#94A3B8" strokeWidth="3" strokeLinecap="round" />
@@ -167,7 +167,7 @@ export function LessonTileIllustration({
       );
 
     case 'algebra-1-balance':
-      // Balance scale with blue weights (Brilliant Solving Equations tile)
+      // Balance scale with blue weights (Solving Equations tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <path d="M24 52H40L32 34Z" fill="#3B82F6" />
@@ -179,7 +179,7 @@ export function LessonTileIllustration({
       );
 
     case 'math-negatives':
-      // Opposite +/- tiles (Brilliant Negative Numbers tile)
+      // Opposite +/- tiles (Negative Numbers tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <rect x="12" y="28" width="22" height="22" rx="5" fill="#3B82F6" />
@@ -191,7 +191,7 @@ export function LessonTileIllustration({
       );
 
     case 'algebra-2-slope':
-      // Coordinate plane with diagonal vector (Brilliant Coordinate Plane tile)
+      // Coordinate plane with diagonal vector (Coordinate Plane tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <rect x="12" y="12" width="40" height="40" rx="8" fill="#1D4ED8" stroke="#60A5FA" strokeWidth="2" />
@@ -203,7 +203,7 @@ export function LessonTileIllustration({
       );
 
     case 'math-percents':
-      // Stacked bills/tickets (Brilliant Percents tile)
+      // Stacked bills/tickets (Percents tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <rect x="10" y="22" width="38" height="24" rx="5" fill="#1D4ED8" transform="rotate(-12 29 34)" />
@@ -215,7 +215,7 @@ export function LessonTileIllustration({
       );
 
     case 'algebra-3-modular':
-      // Color mixing palette (Brilliant Proportional Reasoning tile)
+      // Color mixing palette (Proportional Reasoning tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <path
@@ -230,7 +230,7 @@ export function LessonTileIllustration({
       );
 
     case 'data-visual':
-      // Orange pie-chart notebook (Brilliant Exploring Data Visually tile)
+      // Orange pie-chart notebook (Exploring Data Visually tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <rect x="16" y="11" width="34" height="42" rx="5" fill="#FDBA74" />
@@ -242,7 +242,7 @@ export function LessonTileIllustration({
       );
 
     case 'prob-1-urns':
-      // Histogram + sphere (Brilliant Probability in Data tile)
+      // Histogram + sphere (Probability in Data tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <rect x="14" y="34" width="7" height="16" rx="2" fill="#F97316" />
@@ -254,7 +254,7 @@ export function LessonTileIllustration({
       );
 
     case 'data-clustering':
-      // Grouped cluster blobs (Brilliant Clustering & Classification tile)
+      // Grouped cluster blobs (Clustering & Classification tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <ellipse cx="26" cy="26" rx="14" ry="11" fill="#7C3AED" opacity="0.45" stroke="#A855F7" strokeWidth="2" />
@@ -267,7 +267,7 @@ export function LessonTileIllustration({
       );
 
     case 'data-regression':
-      // Rising trend thermometer/axis (Brilliant Regression tile)
+      // Rising trend thermometer/axis (Regression tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <rect x="26" y="10" width="12" height="32" rx="6" fill="#1E293B" stroke="#FB923C" strokeWidth="2.5" />
@@ -279,7 +279,7 @@ export function LessonTileIllustration({
       );
 
     case 'prob-2-bayes':
-      // Glowing crystal orb (Brilliant Predicting with Probability tile)
+      // Glowing crystal orb (Predicting with Probability tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <circle cx="32" cy="28" r="16" fill="#F97316" />
@@ -290,7 +290,7 @@ export function LessonTileIllustration({
       );
 
     case 'phys-1-velocity':
-      // Glowing lightbulb with gear (Brilliant Scientific Thinking tile)
+      // Glowing lightbulb with gear (Scientific Thinking tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <circle cx="32" cy="26" r="14" fill="#FACC15" />
@@ -302,7 +302,7 @@ export function LessonTileIllustration({
       );
 
     case 'phys-2-torque':
-      // Desk lamp circuit (Brilliant Circuits tile)
+      // Desk lamp circuit (Circuits tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <path d="M22 48L30 28L42 18" stroke="#94A3B8" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
@@ -325,7 +325,7 @@ export function LessonTileIllustration({
       );
 
     case 'sci-puzzles':
-      // Puzzle piece + lightbulb (Brilliant Science Puzzles tile)
+      // Puzzle piece + lightbulb (Science Puzzles tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <rect x="14" y="16" width="36" height="32" rx="6" fill="#CA8A04" />
@@ -336,7 +336,7 @@ export function LessonTileIllustration({
       );
 
     case 'sci-quantum':
-      // Golden dilution refrigerator chandelier (Brilliant Quantum Computing tile)
+      // Golden dilution refrigerator chandelier (Quantum Computing tile)
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <rect x="14" y="12" width="36" height="6" rx="3" fill="#FACC15" />

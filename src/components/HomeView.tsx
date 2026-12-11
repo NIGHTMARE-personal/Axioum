@@ -96,7 +96,7 @@ export function HomeView({
   const [slideDir, setSlideDir] = useState(1);
   const [carouselHovered, setCarouselHovered] = useState(false);
 
-  // Focus / AI Tutor Chat state (matches Brilliant Home Screenshots 4 & 5)
+  // Focus / AI Tutor Chat state
   const [isChatMode, setIsChatMode] = useState(false);
   const [messages, setMessages] = useState<TutorMessage[]>([]);
   const [inputText, setInputText] = useState('');
@@ -355,7 +355,7 @@ export function HomeView({
       {/* MAIN CENTER CONTENT */}
       <div className="flex-1 flex flex-col justify-center w-full max-w-[960px] mx-auto relative z-10">
         {!isChatMode ? (
-          /* STATE A: BRILLIANT DEFAULT HOME — "What should we do today?" + Hover Floating Chapter Carousel */
+          /* STATE A: DEFAULT HOME — "What should we do today?" + Hover Floating Chapter Carousel */
           <div className="w-full flex flex-col items-center">
             <div className="w-full max-w-[540px] mb-5">
               <h1 className="text-[24px] sm:text-[26px] font-bold text-white tracking-tight">

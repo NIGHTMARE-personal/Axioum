@@ -1,7 +1,10 @@
 {
-  "name": "react-example",
+  "name": "axiom-stem-platform",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Interactive STEM learning platform covering Math, Logic, Computer Science, Python, Physics, and Graph Theory with 3D WebGL mascot, voice tutoring, and hardened Firestore persistence.",
+  "author": "NIGHTMARE (NIGHTMARE-PROJECTS)",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",

@@ -33,7 +33,7 @@ const isSoftwareWebGL = (() => {
 
 function createRoundedTriangleShape(radius: number): THREE.Shape {
   const shape = new THREE.Shape();
-  // Smooth plump Brilliant-style triangular clover silhouette (3 softly rounded lobes)
+  // Smooth plump triangular clover silhouette (3 softly rounded lobes)
   const pts: Array<[number, number]> = [
     [0, radius * 1.05],
     [radius * 0.96, -radius * 0.62],
@@ -79,7 +79,7 @@ function createRoundedRectShape(w: number, h: number, r: number): THREE.Shape {
 }
 
 /**
- * Interactive 3D Brilliant-style lime-green mascot.
+ * Interactive 3D lime-green Axiom mascot.
  * Tracks cursor gaze, squishes & spins playfully on click, and animates
  * its visor, eye, body bounce, and expressive mouth in real time with TTS speech audio.
  */
@@ -470,8 +470,8 @@ export function Mascot3D({
     <button
       type="button"
       onClick={handleClick}
-      aria-label="Interact with Koji 3D mascot"
-      title="Tap Koji mascot"
+      aria-label="Interact with Axiom 3D mascot"
+      title="Tap Axiom mascot"
       className={`relative shrink-0 inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80] cursor-pointer select-none ${className}`}
       style={{ width: size, height: size }}
     >

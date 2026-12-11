@@ -19,14 +19,14 @@ interface CoursesViewProps {
   onOpenCourse: (courseId: string) => void;
 }
 
-/** Exact default starred rows matching Brilliant's "Your topics" layout */
+/** Default starred topic rows for the "Your topics" strip */
 const DEFAULT_PINNED_IDS = [
   'visual-algebra',
   'probability-data',
   'physics-motion',
 ];
 
-/** Exact category directory sections matching Brilliant's /courses catalog */
+/** Category directory sections for the /courses catalog */
 const TOPIC_DIRECTORY_SECTIONS: Array<{
   title: string;
   courseIds: string[];
@@ -204,7 +204,7 @@ export function CoursesView({ onLaunchLesson, onOpenCourse }: CoursesViewProps) 
                   }}
                   className="group flex flex-col items-center w-[124px] shrink-0 text-center focus:outline-none"
                 >
-                  {/* Square Dark Connected Course Tile (matches Brilliant Topics tiles) */}
+                  {/* Square Dark Connected Course Tile */}
                   <div
                     className={`b-tile relative w-[116px] h-[116px] flex flex-col items-center justify-center p-3 group-focus-visible:ring-2 group-focus-visible:ring-[#3B66FF] ${
                       isSearchHit ? 'ring-2 ring-[#60A5FA]' : ''
@@ -521,7 +521,7 @@ export function CoursesView({ onLaunchLesson, onOpenCourse }: CoursesViewProps) 
             </div>
           ) : null}
 
-          {/* SECTION 2: ALL TOPICS DIRECTORY BY CATEGORY (Matches Brilliant Browse List) */}
+          {/* SECTION 2: ALL TOPICS DIRECTORY BY CATEGORY */}
           <div className="space-y-9 pt-4 border-t border-[#222222]">
             {TOPIC_DIRECTORY_SECTIONS.map((group) => {
               const groupCourses = group.courseIds

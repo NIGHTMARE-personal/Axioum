@@ -18,7 +18,7 @@ import {
   routeToNavTab,
   serializeAppRoute,
   type AppRoute,
-} from './types/brilliantContract';
+} from './types/platformContract';
 import { preferencesStore } from './utils/preferencesStore';
 import type { NavTab } from './types/learning';
 
@@ -32,7 +32,7 @@ function AxiomShell() {
     () => preferencesStore.getPreferences().reducedMotion
   );
 
-  // Hydrate Brilliant [data-theme] and [data-reduced-motion] tokens immediately
+  // Hydrate [data-theme] and [data-reduced-motion] tokens immediately
   useEffect(() => {
     preferencesStore.applyToDom();
     return preferencesStore.subscribe((prefs) => {
@@ -120,7 +120,7 @@ function AxiomShell() {
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
       <div className="min-h-screen flex flex-col bg-[#0F0F0F] text-[#F5F5F5]">
-        {/* Hide main top nav when inside Brilliant's full-focus interactive lesson workspace */}
+        {/* Hide main top nav inside the full-focus interactive lesson workspace */}
         {!activeLessonBundle && (
           <TopNav
             activeTab={activeTab}

@@ -69,7 +69,7 @@ export function ProgressDashboardView() {
     [state.activityLog, state.profile.dailyGoalXp, seriesDays]
   );
 
-  // Convert daily XP to estimated problems solved for Brilliant's "Problems solved" chart
+  // Convert daily XP to estimated problems solved for the "Problems solved" chart
   const chartBars = useMemo(() => {
     if (range === 'year') {
       const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -114,7 +114,7 @@ export function ProgressDashboardView() {
         ? `Past 14 days (${firstBar} – ${lastBar})`
         : `Year of ${new Date().getFullYear()}`;
 
-  // Dynamic Brilliant-style "Learning strengths" badges
+  // Dynamic "Learning strengths" badges
   const learningStrengths = useMemo(() => {
     const completedLessons = Object.values(state.lessonProgress).filter(
       (r) => r.completed
@@ -192,7 +192,7 @@ export function ProgressDashboardView() {
         </div>
       )}
 
-      {/* BRILLIANT SIGNATURE DEEP EMERALD WEEKLY SUMMARY BANNER */}
+      {/* SIGNATURE DEEP EMERALD WEEKLY SUMMARY BANNER */}
       <section className="b-weekly-banner p-6 sm:p-7 relative overflow-hidden min-h-[168px]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start relative z-10">
           <div className="md:col-span-4 space-y-1">

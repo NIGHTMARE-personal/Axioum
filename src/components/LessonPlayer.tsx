@@ -309,7 +309,7 @@ export function LessonPlayer({
           </span>
         </div>
 
-        {/* Floating In-Lesson Concept Glossary Card (panda-z-index-in-content-glossary-card) */}
+        {/* Floating In-Lesson Concept Glossary Card */}
         <AnimatePresence>
           {isGlossaryOpen && (
             <motion.div
@@ -413,13 +413,13 @@ export function LessonPlayer({
         </div>
       </div>
 
-      {/* Brilliant In-Lesson Canvas Scratchpad */}
+      {/* In-Lesson Canvas Scratchpad */}
       <LessonScratchpad
         isOpen={isScratchpadOpen}
         onClose={() => setIsScratchpadOpen(false)}
       />
 
-      {/* Brilliant In-Lesson Interactive 3D Voice Tutor Sidebar */}
+      {/* In-Lesson Interactive 3D Voice Tutor Sidebar */}
       <LessonTutorSidebar
         stepKey={`${lesson.id}-${currentStep.id}`}
         lessonContext={{

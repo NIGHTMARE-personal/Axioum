@@ -1,8 +1,6 @@
 /**
- * Authoritative client data contract modeled on Brilliant.org's GraphQL schema
- * and route map (GetHomePage, GetTopicsPage, GetNewIndividualCoursePage /
- * gameboardV2, GetLessonVersionAutosaveV2, GetAllSettingsData, UpdateSoundEffects,
- * UpdateMotionPreference, UpdateTutorPreferences).
+ * Shared client data contract, route union, learner preferences, streak activity,
+ * gameboard layout, and weekly league projection builders.
  */
 
 import type { CourseDefinition, LessonDefinition, NavTab } from './learning';
@@ -10,7 +8,7 @@ import type { CourseDefinition, LessonDefinition, NavTab } from './learning';
 export type ThemeMode = 'dark' | 'light';
 export type TutorVoiceName = 'Kore' | 'Puck' | 'Zephyr';
 
-/** Mirrors Brilliant's UpdateSoundEffects + UpdateMotionPreference + UpdateTutorPreferences */
+/** Learner UI audio, motion, and voice tutor preference state */
 export interface LearnerPreferences {
   theme: ThemeMode;
   reducedMotion: boolean;
@@ -120,7 +118,7 @@ export interface LessonGlossaryTerm {
   symbol?: string;
 }
 
-/** Authoritative Brilliant-aligned client route union */
+/** Authoritative client route union */
 export type AppRoute =
   | { kind: 'home' }
   | { kind: 'courses' }
@@ -375,7 +373,7 @@ export function buildCourseGameboard(
     });
   });
 
-  // Add Brilliant-style Level Review node (practice puzzle linked to the course)
+  // Level Review node (practice puzzle linked to the course)
   const reviewSolved = Boolean(dailyCompletions[matchingChallengeId]?.solved);
   const reviewStatus: GameboardNodeStatus = reviewSolved
     ? 'completed'
@@ -394,7 +392,7 @@ export function buildCourseGameboard(
     status: reviewStatus,
   });
 
-  // Add Brilliant-style Level Check mastery checkpoint
+  // Level Check mastery checkpoint
   const allLessonsDone = course.lessons.every((l) => Boolean(lessonProgress[l.id]?.completed));
   const checkStatus: GameboardNodeStatus =
     allLessonsDone && reviewSolved
